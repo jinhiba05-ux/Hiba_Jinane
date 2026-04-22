@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Hiba Jinane</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --coral:       #FF6B6B;
+  --coral-light: #FF9A9A;
+  --coral-pale:  #FFF0F0;
+  --teal:        #2EC4B6;
+  --teal-light:  #7DE8E2;
+  --teal-pale:   #F0FFFE;
+  --navy:        #1A2B3C;
+  --navy-soft:   #2D4057;
+  --white:       #FFFFFF;
+  --off-white:   #FAFBFC;
+  --gray-100:    #F4F6F8;
+  --gray-300:    #D1D9E0;
+  --gray-500:    #7A8999;
+  --gray-700:    #3D4F5F;
+  --gold:        #F4A261;
+  --gold-light:  #FCD5A8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--off-white);
+  color: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 14.5px;
+  line-height: 1.75;
+}
+
+/* ══════════════════════════════════
+   COVER
+══════════════════════════════════ */
+.cover {
+  min-height: 100vh;
+  background: var(--white);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative circles background */
+.cover::before {
+  content: '';
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(46,196,182,0.12) 0%, transparent 70%);
+  top: -150px; right: -150px;
+  pointer-events: none;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,107,107,0.10) 0%, transparent 70%);
+  bottom: 0; left: -80px;
+  pointer-events: none;
+}
+
+.cover-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 64px;
+  border-bottom: 1px solid var(--gray-100);
+  position: relative;
+  z-index: 1;
+}
+
+.cover-topbar .institution {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--gray-500);
+  letter-spacing: 1px;
+}
+
+.cover-topbar .doc-ref {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 1px;
+}
+
+.cover-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 60px 64px;
+  gap: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-left {}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--teal-pale);
+  border: 1px solid rgba(46,196,182,0.3);
+  color: var(--teal);
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 7px 16px;
+  border-radius: 100px;
+  margin-bottom: 28px;
+}
+
+.hero-label::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--teal);
+  border-radius: 50%;
+}
+
+.hero-name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: clamp(56px, 7vw, 90px);
+  line-height: 0.95;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.hero-name span {
+  color: var(--coral);
+  font-style: italic;
+}
+
+.hero-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--gray-500);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 36px;
+}
+
+.hero-tagline {
+  font-size: 15px;
+  color: var(--gray-700);
+  max-width: 420px;
+  line-height: 1.8;
+  font-weight: 400;
+  margin-bottom: 36px;
+}
+
+.hero-badge-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-badge {
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.badge-coral {
+  background: var(--coral);
+  color: white;
+}
+
+.badge-teal {
+  background: var(--teal);
+  color: white;
+}
+
+.badge-outline {
+  border: 1.5px solid var(--gray-300);
+  color: var(--gray-700);
+  background: white;
+}
+
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-card {
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 2px 16px rgba(26,43,60,0.05);
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.info-card-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.icon-coral { background: var(--coral-pale); }
+.icon-teal  { background: var(--teal-pale); }
+.icon-gold  { background: #FFF7EE; }
+
+.info-card-content .ic-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--gray-500);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.info-card-content .ic-value {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.4;
+}
+
+.cover-bottombar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 64px;
+  border-top: 1px solid var(--gray-100);
+  position: relative;
+  z-index: 1;
+}
+
+.bottom-contacts {
+  display: flex;
+  gap: 32px;
+}
+
+.contact-item {
+  font-family: 'Fira Code', monospace;
+  font-size: 11.5px;
+  color: var(--gray-500);
+}
+
+.contact-item span {
+  color: var(--coral);
+  margin-right: 6px;
+}
+
+.five-skills {
+  display: flex;
+  gap: 8px;
+}
+
+.skill-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: white;
+  font-family: 'Fira Code', monospace;
+}
+
+.sd1 { background: var(--coral); }
+.sd2 { background: var(--teal); }
+.sd3 { background: var(--gold); }
+.sd4 { background: #A78BFA; }
+.sd5 { background: #34D399; }
+
+/* ══════════════════════════════════
+   MAIN
+══════════════════════════════════ */
+.page {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 60px 100px;
+}
+
+/* ── Section titles ── */
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 72px 0 36px;
+}
+
+.sec-num {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Fira Code', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.sn-coral { background: var(--coral); color: white; }
+.sn-teal  { background: var(--teal);  color: white; }
+
+.sec-text .sec-eyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--gray-500);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.sec-text .sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.sec-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gray-300), transparent);
+}
+
+/* ══════════════════════════════════
+   CV SECTION
+══════════════════════════════════ */
+.cv-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+}
+
+.cv-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sidebar-block {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 22px 20px;
+  border: 1px solid var(--gray-100);
+  box-shadow: 0 1px 8px rgba(26,43,60,0.04);
+}
+
+.sb-title {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--coral);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--coral-pale);
+}
+
+.sb-title.teal { color: var(--teal); border-bottom-color: var(--teal-pale); }
+
+.sb-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sb-list li {
+  font-size: 13px;
+  color: var(--gray-700);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.sb-list li::before {
+  content: '›';
+  color: var(--coral);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.sb-list li.teal-li::before { color: var(--teal); }
+
+.chip-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 4px 11px;
+  border-radius: 100px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--gray-100);
+  color: var(--gray-700);
+}
+
+.chip.coral { background: var(--coral-pale); color: var(--coral); }
+.chip.teal  { background: var(--teal-pale);  color: #1A9E97; }
+
+.lang-item {
+  margin-bottom: 12px;
+}
+
+.lang-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5px;
+  font-size: 12.5px;
+  color: var(--gray-700);
+}
+
+.lang-row span:last-child {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  color: var(--gray-500);
+}
+
+.lang-track {
+  height: 4px;
+  background: var(--gray-100);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.lang-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--teal), var(--teal-light));
+}
+
+/* Timeline */
+.cv-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.timeline-block {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 26px 28px;
+  border: 1px solid var(--gray-100);
+  box-shadow: 0 1px 8px rgba(26,43,60,0.04);
+  position: relative;
+}
+
+.timeline-block::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 20px; bottom: 20px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, var(--coral), var(--teal));
+}
+
+.tl-date {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--teal);
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.tl-role {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+
+.tl-org {
+  font-size: 13px;
+  color: var(--gray-500);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.tl-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tl-list li {
+  font-size: 13.5px;
+  color: var(--gray-700);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.6;
+}
+
+.tl-list li::before {
+  content: '→';
+  color: var(--coral);
+  font-size: 11px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.tl-list li.teal-li::before { color: var(--teal); }
+
+.highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--coral), var(--gold));
+  color: white;
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* ══════════════════════════════════
+   COMPÉTENCES
+══════════════════════════════════ */
+.comp-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.comp-card {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid var(--gray-100);
+  overflow: hidden;
+  box-shadow: 0 2px 20px rgba(26,43,60,0.06);
+}
+
+.comp-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  padding: 28px 32px 22px;
+  gap: 20px;
+}
+
+.comp-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 8px;
+}
+
+.comp-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.ci-coral  { background: linear-gradient(135deg, var(--coral), var(--coral-light)); }
+.ci-teal   { background: linear-gradient(135deg, var(--teal), var(--teal-light)); }
+.ci-gold   { background: linear-gradient(135deg, var(--gold), var(--gold-light)); }
+.ci-purple { background: linear-gradient(135deg, #A78BFA, #C4B5FD); }
+.ci-green  { background: linear-gradient(135deg, #34D399, #6EE7B7); }
+
+.comp-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--navy);
+}
+
+.comp-def {
+  font-size: 13.5px;
+  color: var(--gray-500);
+  line-height: 1.7;
+  max-width: 540px;
+  font-style: italic;
+}
+
+.comp-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.ctag {
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ctag-coral  { background: var(--coral-pale);  color: var(--coral); border: 1px solid rgba(255,107,107,0.2); }
+.ctag-teal   { background: var(--teal-pale);   color: #1A9E97;      border: 1px solid rgba(46,196,182,0.2); }
+.ctag-purple { background: #F3F0FF;             color: #7C3AED;      border: 1px solid rgba(167,139,250,0.25); }
+.ctag-gold   { background: #FFF8EE;             color: #C47A2B;      border: 1px solid rgba(244,162,97,0.25); }
+.ctag-green  { background: #F0FDF4;             color: #15803D;      border: 1px solid rgba(52,211,153,0.25); }
+
+.comp-divider {
+  height: 1px;
+  background: var(--gray-100);
+  margin: 0 32px;
+}
+
+.comp-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.comp-col {
+  padding: 24px 32px;
+}
+
+.comp-col:first-child {
+  border-right: 1px solid var(--gray-100);
+}
+
+.col-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.col-label.coral { color: var(--coral); }
+.col-label.teal  { color: var(--teal); }
+
+.col-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--gray-100);
+}
+
+.comp-col p {
+  font-size: 13.5px;
+  color: var(--gray-700);
+  margin-bottom: 10px;
+  line-height: 1.75;
+}
+
+.comp-col p strong {
+  color: var(--coral);
+  font-weight: 600;
+}
+
+.comp-col p strong.teal { color: var(--teal); }
+
+.result-box {
+  background: linear-gradient(135deg, var(--coral-pale), var(--teal-pale));
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  color: var(--navy);
+  font-weight: 400;
+  border: 1px solid rgba(255,107,107,0.12);
+}
+
+.result-box strong { color: var(--coral); font-weight: 700; }
+
+.check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 8px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 13px;
+  color: var(--gray-700);
+  line-height: 1.6;
+}
+
+.check-list li::before {
+  content: '✦';
+  color: var(--teal);
+  font-size: 9px;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.stat-mini-row {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.stat-mini {
+  flex: 1;
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: 12px;
+  padding: 14px 10px;
+  text-align: center;
+  box-shadow: 0 1px 4px rgba(26,43,60,0.04);
+}
+
+.stat-mini .sn {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--coral), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-mini .sl {
+  font-family: 'Fira Code', monospace;
+  font-size: 9px;
+  color: var(--gray-500);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 4px;
+  line-height: 1.3;
+}
+
+.tool-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tool-tag {
+  padding: 4px 12px;
+  background: var(--gray-100);
+  border-radius: 100px;
+  font-family: 'Fira Code', monospace;
+  font-size: 10.5px;
+  color: var(--gray-700);
+}
+
+/* ══════════════════════════════════
+   FOOTER
+══════════════════════════════════ */
+.portfolio-footer {
+  margin-top: 80px;
+  background: var(--navy);
+  border-radius: 20px;
+  padding: 36px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.footer-left .fl-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.footer-left .fl-name span { color: var(--coral); font-style: italic; }
+
+.footer-left .fl-sub {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--gray-500);
+  letter-spacing: 1.5px;
+}
+
+.footer-right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-end;
+}
+
+.footer-contact {
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  color: var(--teal-light);
+  letter-spacing: 0.5px;
+}
+
+.footer-chips {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.footer-chip {
+  padding: 5px 14px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.08);
+  color: var(--white);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     PAGE DE COUVERTURE
+══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-topbar">
+    <div class="institution">IUT DE PERPIGNAN — UPVD · BUT GIM · PROMOTION 2023–2026</div>
+    <div class="doc-ref">PORTFOLIO · REF: HJ-2026-ISP</div>
+  </div>
+
+  <div class="cover-hero">
+    <div class="hero-left">
+      <div class="hero-label">Portfolio de compétences</div>
+      <div class="hero-name">HIBA<br><span>Jinane</span></div>
+      <div class="hero-subtitle">Étudiante Ingénieure · GIM · ISP</div>
+      <div class="hero-tagline">
+        Admissible à l'<strong>ISTP — École des Mines de Saint-Étienne</strong>, 
+        je recherche une alternance à partir de septembre 2026 dans le domaine 
+        du génie industriel. Ce portfolio présente les 5 compétences clés 
+        développées au fil de ma formation et de mon stage chez Nutrition & Santé.
+      </div>
+      <div class="hero-badge-row">
+        <span class="hero-badge badge-coral">🎓 Admissible ISTP</span>
+        <span class="hero-badge badge-teal">🏆 1er prix GIMEOLE 2025</span>
+        <span class="hero-badge badge-outline">🔍 Alternance sept. 2026</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="info-card">
+        <div class="info-card-icon icon-coral">🎯</div>
+        <div class="info-card-content">
+          <div class="ic-label">Objectif</div>
+          <div class="ic-value">Alternance en Génie Industriel<br>à partir de septembre 2026</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon icon-teal">🏫</div>
+        <div class="info-card-content">
+          <div class="ic-label">École cible</div>
+          <div class="ic-value">ISTP — Mines de Saint-Étienne<br><span style="font-weight:400; font-size:12px; color:var(--gray-500)">Formation Ingénieure par apprentissage</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon icon-gold">⚙️</div>
+        <div class="info-card-content">
+          <div class="ic-label">Spécialité</div>
+          <div class="ic-value">Ingénierie des Systèmes Pluri-techniques<br><span style="font-weight:400; font-size:12px; color:var(--gray-500)">BUT GIM — IUT Perpignan UPVD</span></div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon icon-coral">⚡</div>
+        <div class="info-card-content">
+          <div class="ic-label">Habilitations & certifications</div>
+          <div class="ic-value">Habilitation Électrique B1V · Permis B</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-bottombar">
+    <div class="bottom-contacts">
+      <div class="contact-item"><span>✉</span>jinhiba05@gmail.com</div>
+      <div class="contact-item"><span>☎</span>06 14 63 61 49</div>
+      <div class="contact-item"><span>📍</span>Perpignan, 66000</div>
+    </div>
+    <div class="five-skills">
+      <div class="skill-dot sd1" title="Améliorer">A</div>
+      <div class="skill-dot sd2" title="Installer">I</div>
+      <div class="skill-dot sd3" title="Sécuriser">S</div>
+      <div class="skill-dot sd4" title="Manager">M</div>
+      <div class="skill-dot sd5" title="Maintenir">M</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     MAIN
+══════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- ── SECTION 01 : CV ── -->
+  <div class="sec-head">
+    <div class="sec-num sn-coral">01</div>
+    <div class="sec-text">
+      <div class="sec-eyebrow">Parcours</div>
+      <div class="sec-title">Curriculum Vitæ</div>
+    </div>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="cv-layout">
+
+    <!-- Sidebar -->
+    <div class="cv-sidebar">
+
+      <div class="sidebar-block">
+        <div class="sb-title">Profil</div>
+        <p style="font-size:13px; color:var(--gray-700); line-height:1.75;">
+          Étudiante ingénieure passionnée par les systèmes industriels complexes, 
+          je combine des compétences solides en mécanique, électricité et gestion 
+          de projet. Rigoureuse, curieuse et force de proposition, je suis prête 
+          à m'investir pleinement dans une alternance exigeante.
+        </p>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sb-title teal">Compétences techniques</div>
+        <div class="chip-cloud">
+          <span class="chip teal">SolidWorks</span>
+          <span class="chip teal">Arduino</span>
+          <span class="chip teal">GMAO Mister Maint</span>
+          <span class="chip teal">Impression 3D</span>
+          <span class="chip teal">Creality Print</span>
+          <span class="chip coral">Câblage électrique</span>
+          <span class="chip coral">Schémas hydrauliques</span>
+          <span class="chip coral">Diag. de Gantt</span>
+          <span class="chip coral">Buck-Boost DC/DC</span>
+          <span class="chip">Suite Microsoft Office</span>
+          <span class="chip">Google Workspace</span>
+          <span class="chip">Canva</span>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sb-title teal">Langues</div>
+        <div class="lang-item">
+          <div class="lang-row"><span>Français</span><span>Courant</span></div>
+          <div class="lang-track"><div class="lang-fill" style="width:95%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-row"><span>Arabe</span><span>Langue maternelle</span></div>
+          <div class="lang-track"><div class="lang-fill" style="width:100%"></div></div>
+        </div>
+        <div class="lang-item">
+          <div class="lang-row"><span>Anglais</span><span>Courant</span></div>
+          <div class="lang-track"><div class="lang-fill" style="width:75%"></div></div>
+        </div>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sb-title">Savoir-être</div>
+        <ul class="sb-list">
+          <li>Gestion de projet pluridisciplinaire</li>
+          <li>Travail en équipe</li>
+          <li>Esprit analytique & rigueur</li>
+          <li>Autonomie & prise d'initiative</li>
+          <li>Organisation & communication</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-block">
+        <div class="sb-title">Divers</div>
+        <ul class="sb-list">
+          <li class="teal-li">Habilitation Électrique B1V</li>
+          <li class="teal-li">Permis B</li>
+          <li>Lecture — Romans</li>
+          <li>Sport — Course à pied</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Main timeline -->
+    <div class="cv-main">
+
+      <div class="timeline-block">
+        <div class="tl-date">2023 → 2026</div>
+        <div class="tl-role">BUT Génie Industriel et Maintenance</div>
+        <div class="tl-org">IUT de Perpignan — UPVD · Spécialité Ingénierie des Systèmes Pluri-techniques</div>
+        <ul class="tl-list">
+          <li>Formation Bac+3 axée sur les compétences Améliorer, Installer, Sécuriser, Manager et Maintenir</li>
+          <li>Projets académiques (SAE) couvrant la mécanique, l'électricité, la maintenance et la gestion de projet</li>
+          <li class="teal-li">Admissible à l'ISTP — formation Ingénieure Génie Industriel par apprentissage, Mines de Saint-Étienne</li>
+        </ul>
+        <div class="highlight-pill">🎓 Admissible ISTP — Mines de St-Étienne</div>
+      </div>
+
+      <div class="timeline-block">
+        <div class="tl-date">2022 – 2023</div>
+        <div class="tl-role">Baccalauréat en Sciences Physiques — Mention Très Bien</div>
+        <div class="tl-org">Casablanca, Maroc</div>
+        <ul class="tl-list">
+          <li>Diplôme obtenu avec mention TB, développant une solide culture scientifique</li>
+          <li>Intérêt affirmé pour les systèmes techniques et le raisonnement analytique</li>
+        </ul>
+      </div>
+
+      <div class="timeline-block">
+        <div class="tl-date">Mars → Juin 2025 · 10 semaines</div>
+        <div class="tl-role">Stagiaire Maintenance Industrielle</div>
+        <div class="tl-org">Nutrition & Santé — Groupe Agroalimentaire · Perpignan</div>
+        <ul class="tl-list">
+          <li>Rédaction de +18 fiches d'intervention de niveau 2 annuel pour la nouvelle ligne biscuits F7 (GMAO Mister Maint Fusion)</li>
+          <li>Mise en place de la base de données machines et équipements pour une nouvelle ligne de production</li>
+          <li>Réorganisation des arborescences GMAO de 3 usines couvrant 11 lignes de production</li>
+          <li>Participation aux opérations de maintenance préventive et corrective sur la ligne LB2</li>
+          <li class="teal-li">Contribution à la réduction des arrêts de production et à l'amélioration du TRS</li>
+        </ul>
+      </div>
+
+      <div class="timeline-block">
+        <div class="tl-date">2023 → 2026 · Projets académiques</div>
+        <div class="tl-role">Projets SAE — IUT de Perpignan</div>
+        <div class="tl-org">Situations d'Évaluation et d'Apprentissage</div>
+        <ul class="tl-list">
+          <li class="teal-li">Conception d'une éolienne à winglets annulaires — <strong>1er prix GIMEOLE 2025 à Strasbourg</strong> (vitesse d'accrochage)</li>
+          <li>Réhabilitation complète d'un banc hydraulique pédagogique (électrique + boîtier 3D sur mesure)</li>
+          <li>Réalisation d'une carte radio AM</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ── SECTION 02 : COMPÉTENCES ── -->
+  <div class="sec-head">
+    <div class="sec-num sn-teal">02</div>
+    <div class="sec-text">
+      <div class="sec-eyebrow">Savoir-faire validés</div>
+      <div class="sec-title">Compétences</div>
+    </div>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="comp-grid">
+
+    <!-- AMÉLIORER -->
+    <div class="comp-card">
+      <div class="comp-top">
+        <div>
+          <div class="comp-title-row">
+            <div class="comp-icon ci-coral">🔧</div>
+            <div class="comp-name">Améliorer</div>
+          </div>
+          <div class="comp-def">
+            Analyser un système existant, identifier ses points de fragilité et concevoir des solutions 
+            d'optimisation durables, en s'appuyant sur une démarche qualité et les innovations disponibles.
+          </div>
+        </div>
+        <div class="comp-tags">
+          <span class="ctag ctag-coral">Gestion de projet</span>
+          <span class="ctag ctag-teal">Solutions globales</span>
+          <span class="ctag ctag-gold">Démarche qualité</span>
+        </div>
+      </div>
+      <div class="comp-divider"></div>
+      <div class="comp-body">
+        <div class="comp-col">
+          <div class="col-label coral">Situation d'acquisition</div>
+          <p>
+            Lors de la réhabilitation d'un banc hydraulique pédagogique (semestre 5), mon équipe et moi 
+            avons mené une analyse complète du système pour identifier tous ses points de fragilité : 
+            composants électriques vieillissants, interface de commande insuffisante, risques de défaillance 
+            à moyen terme.
+          </p>
+          <p>
+            Plutôt que de simplement réparer l'existant, nous avons adopté une <strong>démarche d'amélioration proactive</strong> : 
+            remplacement des composants critiques (contacteurs antiparasites, transformateur 24 V, 
+            bouton AU) et enrichissement du pupitre opérateur avec voyants et boutons supplémentaires.
+          </p>
+          <p>
+            Cette approche s'inscrit dans une logique de maintenance préventive : anticiper les pannes 
+            avant qu'elles n'interrompent la production.
+          </p>
+          <div class="tool-row">
+            <span class="tool-tag">Génie électrique</span>
+            <span class="tool-tag">Norme IEC</span>
+            <span class="tool-tag">Câblage 24V</span>
+            <span class="tool-tag">Analyse de risques</span>
+          </div>
+        </div>
+        <div class="comp-col">
+          <div class="col-label teal">Résultats obtenus</div>
+          <div class="result-box">
+            Système entièrement remis aux normes actuelles, avec une <strong>fiabilité accrue</strong> 
+            et une interface opérateur enrichie pour faciliter les essais futurs.
+          </div>
+          <ul class="check-list">
+            <li>Remplacement des composants à risque par des équipements conformes aux standards industriels actuels</li>
+            <li>Ajout d'un transformateur dédié à l'alimentation du circuit de commande en 24 V</li>
+            <li>Sélection d'un contacteur antiparasite pour protéger le variateur de fréquence prévu</li>
+            <li>Pupitre enrichi (voyants + boutons) pour une meilleure ergonomie lors des essais</li>
+            <li>Démarche structurée : analyse → étude théorique → commande → câblage → validation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTALLER -->
+    <div class="comp-card">
+      <div class="comp-top">
+        <div>
+          <div class="comp-title-row">
+            <div class="comp-icon ci-teal">⚡</div>
+            <div class="comp-name">Installer</div>
+          </div>
+          <div class="comp-def">
+            Planifier, préparer et réaliser l'installation complète d'un système pluritechnique en 
+            respectant le cahier des charges, les réglementations et les conditions de sécurité.
+          </div>
+        </div>
+        <div class="comp-tags">
+          <span class="ctag ctag-teal">Ordonnancement</span>
+          <span class="ctag ctag-coral">Raccordement énergétique</span>
+          <span class="ctag ctag-purple">Mise en service</span>
+        </div>
+      </div>
+      <div class="comp-divider"></div>
+      <div class="comp-body">
+        <div class="comp-col">
+          <div class="col-label coral">Situation d'acquisition</div>
+          <p>
+            Projet SAE de semestre 3 : conception et installation complète d'une éolienne à axe 
+            vertical à pales vrillées avec winglets annulaires, testée en soufflerie à l'IUT 
+            et présentée au concours national GIMEOLE 2025 à Strasbourg.
+          </p>
+          <p>
+            J'ai pris en charge l'installation mécanique sur le chariot de test (alignement du rotor, 
+            mise à niveau, fixations résistant à 55 km/h) ainsi que l'intégralité de la partie électrique. 
+            Notre équipe a conçu et réalisé une <strong style="color:var(--teal)">carte Buck-Boost</strong> 
+            pour convertir la tension alternative en tension continue afin de charger la batterie — 
+            contrainte imposée par le cahier des charges du concours.
+          </p>
+          <div class="tool-row">
+            <span class="tool-tag">Électronique de puissance</span>
+            <span class="tool-tag">Buck-Boost DC/DC</span>
+            <span class="tool-tag">Électrotechnique</span>
+            <span class="tool-tag">Génie mécanique</span>
+          </div>
+        </div>
+        <div class="comp-col">
+          <div class="col-label teal">Résultats obtenus</div>
+          <div class="stat-mini-row">
+            <div class="stat-mini">
+              <div class="sn">104W</div>
+              <div class="sl">Puissance max atteinte</div>
+            </div>
+            <div class="stat-mini">
+              <div class="sn">1er</div>
+              <div class="sl">Prix GIMEOLE 2025 Strasbourg</div>
+            </div>
+          </div>
+          <ul class="check-list">
+            <li>Installation mécanique conforme : alignement, mise à niveau, résistance vibratoire validée</li>
+            <li>Câblage électrique complet réalisé et vérifié avant mise sous tension</li>
+            <li>Carte Buck-Boost conçue et intégrée pour optimiser le transfert d'énergie AC→DC</li>
+            <li>Respect du cahier des charges et des conditions de sécurité du concours</li>
+            <li>1er prix de la vitesse d'accrochage au concours national GIMEOLE 2025</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SÉCURISER -->
+    <div class="comp-card">
+      <div class="comp-top">
+        <div>
+          <div class="comp-title-row">
+            <div class="comp-icon ci-gold">🛡️</div>
+            <div class="comp-name">Sécuriser</div>
+          </div>
+          <div class="comp-def">
+            Identifier et évaluer les risques d'un système, mettre en œuvre les dispositifs de protection 
+            appropriés et garantir la conformité de l'installation aux normes de sécurité en vigueur.
+          </div>
+        </div>
+        <div class="comp-tags">
+          <span class="ctag ctag-gold">Évaluation des risques</span>
+          <span class="ctag ctag-coral">Contrôle système</span>
+          <span class="ctag ctag-teal">Veille réglementaire</span>
+        </div>
+      </div>
+      <div class="comp-divider"></div>
+      <div class="comp-body">
+        <div class="comp-col">
+          <div class="col-label coral">Situation d'acquisition</div>
+          <p>
+            Sur le banc hydraulique réhabilité, les composants électriques étaient exposés sans 
+            aucune protection contre les contacts accidentels ni contre l'humidité — 
+            risque majeur dans un environnement hydraulique.
+          </p>
+          <p>
+            Après analyse normative et dimensionnelle, j'ai piloté la conception d'un 
+            <strong>boîtier de protection sur mesure sous SolidWorks</strong>, intégrant les contraintes 
+            d'étanchéité, d'accessibilité aux commandes et de visibilité des voyants lumineux.
+          </p>
+          <p>
+            Le boîtier a ensuite été fabriqué par impression 3D (Creality Print), avec une 
+            optimisation des paramètres d'impression pour garantir la robustesse de la pièce finale.
+          </p>
+          <div class="tool-row">
+            <span class="tool-tag">SolidWorks CAO</span>
+            <span class="tool-tag">Creality Print</span>
+            <span class="tool-tag">Impression 3D</span>
+            <span class="tool-tag">Normes sécurité</span>
+          </div>
+        </div>
+        <div class="comp-col">
+          <div class="col-label teal">Résultats obtenus</div>
+          <div class="result-box">
+            Boîtier électrique conçu et fabriqué en impression 3D, assurant la 
+            <strong>conformité sécuritaire complète</strong> du banc dans son environnement hydraulique.
+          </div>
+          <ul class="check-list">
+            <li>Étanchéité des composants électriques assurée dans un environnement humide</li>
+            <li>Protection totale des utilisateurs contre tout contact avec les pièces sous tension</li>
+            <li>Accès sécurisé aux commandes, incluant l'arrêt d'urgence normalisé</li>
+            <li>Pièce 3D robuste, dimensionnellement précise et conforme aux contraintes d'usage</li>
+            <li>Démarche complète : analyse des risques → CAO SolidWorks → impression → validation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MANAGER -->
+    <div class="comp-card">
+      <div class="comp-top">
+        <div>
+          <div class="comp-title-row">
+            <div class="comp-icon ci-purple">📊</div>
+            <div class="comp-name">Manager</div>
+          </div>
+          <div class="comp-def">
+            Coordonner une équipe pluridisciplinaire, piloter un projet de bout en bout et 
+            communiquer efficacement en adaptant sa posture aux différents interlocuteurs.
+          </div>
+        </div>
+        <div class="comp-tags">
+          <span class="ctag ctag-purple">Communication pro.</span>
+          <span class="ctag ctag-teal">Planification</span>
+          <span class="ctag ctag-gold">KPI & indicateurs</span>
+        </div>
+      </div>
+      <div class="comp-divider"></div>
+      <div class="comp-body">
+        <div class="comp-col">
+          <div class="col-label coral">Situation d'acquisition</div>
+          <p>
+            Le projet éolienne GIMEOLE impliquait la collaboration de deux groupes aux compétences 
+            complémentaires, couvrant le cycle complet de développement : de la conception initiale 
+            à la validation en soufflerie, en mobilisant génie électrique, mécanique et informatique.
+          </p>
+          <p>
+            J'ai participé activement à la coordination : définition des phases de projet, 
+            répartition des tâches selon les compétences individuelles (électronique, mécanique, 
+            modélisation 3D, acquisition de données en temps réel), et maintien de la cohérence 
+            entre les deux groupes tout au long du projet.
+          </p>
+          <div class="tool-row">
+            <span class="tool-tag">Diagramme de Gantt</span>
+            <span class="tool-tag">Coordination d'équipes</span>
+            <span class="tool-tag">Gestion interdisciplinaire</span>
+          </div>
+        </div>
+        <div class="comp-col">
+          <div class="col-label teal">Résultats obtenus</div>
+          <div class="result-box">
+            Projet livré dans les délais, coordination réussie entre deux groupes, 
+            aboutissant à la <strong>1re place au concours national</strong>.
+          </div>
+          <ul class="check-list">
+            <li>Coordination efficace de deux groupes pluridisciplinaires sur un cycle complet</li>
+            <li>Répartition optimale des tâches selon les compétences de chacun</li>
+            <li>Cohérence maintenue entre les parties électrique, mécanique et informatique</li>
+            <li>Amélioration notable de la puissance produite par les pales annulaires vs classiques</li>
+            <li>Présentation orale devant un jury technique national à Strasbourg</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAINTENIR -->
+    <div class="comp-card">
+      <div class="comp-top">
+        <div>
+          <div class="comp-title-row">
+            <div class="comp-icon ci-green">🔩</div>
+            <div class="comp-name">Maintenir</div>
+          </div>
+          <div class="comp-def">
+            Diagnostiquer l'état de fonctionnement d'un système industriel, mettre en œuvre les 
+            opérations de maintenance adaptées et documenter les interventions selon les standards GMAO.
+          </div>
+        </div>
+        <div class="comp-tags">
+          <span class="ctag ctag-green">Diagnostic système</span>
+          <span class="ctag ctag-teal">Opérations terrain</span>
+          <span class="ctag ctag-coral">Rédaction GMAO</span>
+        </div>
+      </div>
+      <div class="comp-divider"></div>
+      <div class="comp-body">
+        <div class="comp-col">
+          <div class="col-label coral">Situation d'acquisition</div>
+          <p>
+            Durant mon stage chez Nutrition & Santé, j'ai été intégrée au service maintenance 
+            d'un site industriel multi-lignes. Ma mission principale : préparer la mise en 
+            maintenance préventive d'une nouvelle ligne biscuits (F7) sans historique de pannes 
+            disponible.
+          </p>
+          <p>
+            En m'appuyant sur les documents techniques constructeurs et les pannes récurrentes 
+            documentées sur lignes similaires, j'ai rédigé <strong>plus de 18 fiches d'intervention 
+            de niveau 2 annuel</strong>, directement intégrées dans le GMAO Mister Maint Fusion 
+            pour exécution automatique.
+          </p>
+          <p>
+            En parallèle, j'ai restructuré les arborescences GMAO de 3 usines pour les rendre 
+            plus logiques et exploitables par l'équipe terrain.
+          </p>
+          <div class="tool-row">
+            <span class="tool-tag">GMAO Mister Maint</span>
+            <span class="tool-tag">Maintenance préventive</span>
+            <span class="tool-tag">Analyse de pannes</span>
+            <span class="tool-tag">TRS</span>
+          </div>
+        </div>
+        <div class="comp-col">
+          <div class="col-label teal">Résultats obtenus</div>
+          <div class="stat-mini-row">
+            <div class="stat-mini">
+              <div class="sn">18+</div>
+              <div class="sl">Fiches d'intervention rédigées</div>
+            </div>
+            <div class="stat-mini">
+              <div class="sn">3</div>
+              <div class="sl">Usines restructurées GMAO</div>
+            </div>
+            <div class="stat-mini">
+              <div class="sn">11</div>
+              <div class="sl">Lignes de production traitées</div>
+            </div>
+          </div>
+          <ul class="check-list">
+            <li>Fiches d'intervention opérationnelles et intégrées dans la GMAO pour exécution automatique</li>
+            <li>Arborescences GMAO réorganisées — navigation plus rapide et intuitive pour l'équipe</li>
+            <li>Contribution directe à la réduction des arrêts de production et à l'amélioration du TRS</li>
+            <li>Participation aux interventions correctives terrain sur la ligne LB2</li>
+            <li>Autonomie progressive acquise dans un environnement industriel réel sous contraintes de production</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /comp-grid -->
+
+
+  <!-- ── FOOTER ── -->
+  <div class="portfolio-footer">
+    <div class="footer-left">
+      <div class="fl-name">Hiba <span>Jinane</span></div>
+      <div class="fl-sub">BUT GIM · ISP · IUT PERPIGNAN — UPVD · PROMOTION 2025-2026</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-contact">jinhiba05@gmail.com</div>
+      <div class="footer-contact">06 14 63 61 49 · Perpignan 66000</div>
+      <div class="footer-chips">
+        <span class="footer-chip">🎓 Admissible ISTP</span>
+        <span class="footer-chip">🔍 Alternance sept. 2026</span>
+        <span class="footer-chip">⚡ Hab. B1V</span>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>
